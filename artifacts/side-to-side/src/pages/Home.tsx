@@ -191,52 +191,75 @@ export default function Home() {
       </section>
 
       {/* 4. Selected Works - Portfolio */}
-      <section id="portfolio" className="py-24 md:py-36 bg-background">
-        <div className="max-w-7xl mx-auto px-6 md:px-16 lg:px-32">
+      <section id="portfolio" className="py-24 md:py-36 bg-secondary/5 relative overflow-hidden">
+        <div className="absolute -top-32 -left-32 w-[480px] h-[480px] rounded-full bg-gold/5 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-40 -right-24 w-[420px] h-[420px] rounded-full bg-secondary/10 blur-3xl pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-6 md:px-16 lg:px-32 relative z-10">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={staggerContainer}
-            className="mb-16 md:mb-20 flex flex-col md:flex-row justify-between items-start md:items-end gap-8"
+            className="mb-14 md:mb-20 flex flex-col md:flex-row justify-between items-start md:items-end gap-8"
           >
             <div>
               <motion.div variants={fadeUp}><Eyebrow>Selected Work</Eyebrow></motion.div>
-              <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-serif font-light text-foreground tracking-[-0.01em]">Recent Commissions</motion.h2>
+              <motion.h2 variants={fadeUp} className="text-3xl md:text-6xl font-serif font-light text-foreground tracking-[-0.02em] leading-[1.05]">
+                Recent <span className="italic text-gold">commissions</span>
+              </motion.h2>
+              <motion.p variants={fadeUp} className="mt-5 text-base md:text-lg font-light text-foreground/70 max-w-md">
+                A handful of spaces we've shaped—each one a study in light, material, and the way people truly live.
+              </motion.p>
             </div>
             <motion.a
               variants={fadeUp}
               href="#contact"
-              className="text-xs uppercase tracking-[0.25em] text-gold border-b border-gold pb-1.5 hover:opacity-70 transition-opacity duration-200 inline-block cursor-pointer"
+              className="group/cta text-xs uppercase tracking-[0.25em] text-gold inline-flex items-center gap-2 border-b border-gold pb-1.5 hover:opacity-70 transition-opacity duration-200 cursor-pointer shrink-0"
             >
               Start a project
+              <span aria-hidden="true" className="transition-transform duration-300 group-hover/cta:translate-x-1">&rarr;</span>
             </motion.a>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-x-12 md:gap-y-28">
+          <div className="grid grid-cols-1 md:grid-cols-6 gap-6 md:gap-8">
             {[
-              { img: "/portfolio1.png", alt: "Sage green dining room with natural light", title: "The Oakhaven Residence", meta: "Complete Renovation • London", offset: false },
-              { img: "/portfolio2.png", alt: "Minimalist bedroom with warm timber accents", title: "West End Atelier", meta: "Interior Styling • New York", offset: true },
+              { img: "/portfolio1.png", alt: "Sage green dining room with natural light", num: "01", title: "The Oakhaven Residence", tag: "Full Renovation", location: "London", year: "2025", span: "md:col-span-4", ratio: "aspect-[16/10]" },
+              { img: "/portfolio3.png", alt: "Bright modern kitchen with oak cabinetry and marble island", num: "02", title: "Marylebone Kitchen", tag: "Renovation", location: "London", year: "2025", span: "md:col-span-2", ratio: "aspect-[4/5]" },
+              { img: "/portfolio4.png", alt: "Sunlit reading nook with linen armchair and plants", num: "03", title: "The Garden Study", tag: "Styling", location: "Cotswolds", year: "2024", span: "md:col-span-2", ratio: "aspect-[4/5]" },
+              { img: "/portfolio2.png", alt: "Minimalist bedroom with warm timber accents", num: "04", title: "West End Atelier", tag: "Interior Styling", location: "New York", year: "2024", span: "md:col-span-4", ratio: "aspect-[16/10]" },
             ].map((p, i) => (
               <motion.a
                 key={i}
                 href="#contact"
-                initial={{ opacity: 0, y: 50 }}
+                initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: i * 0.15 }}
-                viewport={{ once: true, margin: "-100px" }}
-                className={`group cursor-pointer block ${p.offset ? "md:mt-28" : ""}`}
+                transition={{ duration: 0.7, delay: (i % 2) * 0.1 }}
+                viewport={{ once: true, margin: "-80px" }}
+                className={`group cursor-pointer block ${p.span}`}
               >
-                <div className="aspect-[4/3] overflow-hidden mb-6 relative">
-                  <img src={p.img} alt={p.alt} className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy" />
-                  <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/20 transition-colors duration-500 flex items-end p-6">
-                    <span className="text-white text-xs uppercase tracking-[0.25em] opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
-                      View project &rarr;
-                    </span>
+                <div className={`${p.ratio} overflow-hidden relative shadow-sm group-hover:shadow-xl transition-shadow duration-500`}>
+                  <img src={p.img} alt={p.alt} className="w-full h-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-110" loading="lazy" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/25 to-transparent" />
+                  <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/20 transition-colors duration-500" />
+
+                  <span className="absolute top-4 left-4 font-serif text-sm text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.6)]">{p.num}</span>
+                  <span className="absolute top-4 right-4 text-[10px] uppercase tracking-[0.2em] text-foreground bg-background/90 backdrop-blur-sm px-3 py-1.5 opacity-0 group-hover:opacity-100 -translate-y-1 group-hover:translate-y-0 transition-all duration-400">
+                    {p.tag}
+                  </span>
+
+                  <div className="absolute inset-x-0 bottom-0 p-5 md:p-7 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                    <div className="flex items-end justify-between gap-4">
+                      <div>
+                        <h3 className="text-xl md:text-2xl font-serif font-normal text-white mb-1">{p.title}</h3>
+                        <p className="text-white/75 font-light text-xs md:text-sm uppercase tracking-[0.15em]">{p.location} &middot; {p.year}</p>
+                      </div>
+                      <span className="text-white text-xs uppercase tracking-[0.2em] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-500 hidden md:inline-flex items-center gap-1.5">
+                        View &rarr;
+                      </span>
+                    </div>
                   </div>
                 </div>
-                <h3 className="text-xl md:text-2xl font-serif font-normal mb-2 text-foreground">{p.title}</h3>
-                <p className="text-muted-foreground font-light text-sm md:text-base">{p.meta}</p>
               </motion.a>
             ))}
           </div>
