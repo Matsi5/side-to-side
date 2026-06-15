@@ -1,0 +1,32 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "Oj7a9xMQP9CCfXF57fZOX"
+uri = "file://artifacts/side-to-side/public/hero.png"
+type = "image"
+title = "Atelier living room"
+
+[[generated]]
+id = "FIfa7jWMuYxl5V2LFczRR"
+uri = "file://artifacts/side-to-side/public/texture.png"
+type = "image"
+title = "Linen and stone texture"
+
+[[generated]]
+id = "_K4x14IB2kweZ_WI_nWgS"
+uri = "file://artifacts/side-to-side/public/portfolio1.png"
+type = "image"
+title = "Sage green dining room"
+
+[[generated]]
+id = "236CnwnGA1S8e_Fo8Otel"
+uri = "file://artifacts/side-to-side/public/portfolio2.png"
+type = "image"
+title = "Serene earthy bedroom"
+
+[[generated]]
+id = "qVPTKlcSTOECFKwI0M2y9"
+uri = "file://artifacts/side-to-side/public/behind-scenes.png"
+type = "image"
+title = "Material swatches and blueprints"

@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Side to Side"
+version = "1.0.0"
+id = "artifacts/side-to-side"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23858
+
+[services.development]
+run = "pnpm --filter @workspace/side-to-side run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/side-to-side", "run", "build" ]
+publicDir = "artifacts/side-to-side/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23858"
+BASE_PATH = "/"
